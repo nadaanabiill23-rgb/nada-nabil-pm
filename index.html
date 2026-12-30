@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nada Nabil Hassan — UX-Driven Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Scoped Warm-Blue Editorial Palettes (no :root overrides) */
+    .pal-editorial {
+      --hero-bg: #111F33;
+      --hero-ink: #F7F4EE;
+      --hero-muted: #A9BACB;
+      --hero-line: rgba(247, 244, 238, 0.14);
+      --hero-accent: #60A5FA;
+      --bg: #F7F4EE;
+      --bg-sand: #EFEAE0;
+      --ink: #131B26;
+      --muted: #566171;
+      --line: #DFD8CB;
+      --line-strong: #C6BDB0;
+      --blue: #1D5CE5;
+      --blue-soft: #E7EFFD;
+      --clay: #C26745;
+      --clay-soft: #F6E6DF;
+      --live-ink: #166549;
+      --live-bg: #DFF2EA;
+      --prog-ink: #9A4D1A;
+      --prog-bg: #FCEBD9;
+      --arch-ink: #475569;
+      --arch-bg: #E8E2D7;
+      --panel: #FFFFFF;
+      --panel-sub: #F3EFE7;
+    }
+
+    .pal-dusty {
+      --hero-bg: #20313F;
+      --hero-ink: #F5F2EE;
+      --hero-muted: #AEBDC9;
+      --hero-line: rgba(245, 242, 238, 0.14);
+      --hero-accent: #95BAD1;
+      --bg: #F4F1EC;
+      --bg-sand: #E8E3DC;
+      --ink: #1D2831;
+      --muted: #5B666F;
+      --line: #D5CFC6;
+      --line-strong: #BCB4A8;
+      --blue: #38617B;
+      --blue-soft: #E3EAEE;
+      --clay: #B37742;
+      --clay-soft: #F2E7D8;
+      --live-ink: #225B4B;
+      --live-bg: #DEEBE6;
+      --prog-ink: #875424;
+      --prog-bg: #F2E7D8;
+      --arch-ink: #4D575E;
+      --arch-bg: #E4DFD8;
+      --panel: #FAF8F5;
+      --panel-sub: #EFECE6;
+    }
+
+    .pal-midnight {
+      --hero-bg: #0B131D;
+      --hero-ink: #F3EFE9;
+      --hero-muted: #98ACC0;
+      --hero-line: rgba(243, 239, 233, 0.12);
+      --hero-accent: #7FB2DE;
+      --bg: #111C28;
+      --bg-sand: #162332;
+      --ink: #F3EFE9;
+      --muted: #99ACBE;
+      --line: #27384C;
+      --line-strong: #395069;
+      --blue: #7CB0DC;
+      --blue-soft: rgba(124, 176, 220, 0.15);
+      --clay: #E19E74;
+      --clay-soft: rgba(225, 158, 116, 0.16);
+      --live-ink: #87DAB8;
+      --live-bg: rgba(102, 187, 154, 0.16);
+      --prog-ink: #F0BC98;
+      --prog-bg: rgba(225, 158, 116, 0.16);
+      --arch-ink: #C2D0DC;
+      --arch-bg: rgba(153, 172, 190, 0.14);
+      --panel: #152230;
+      --panel-sub: #0E1721;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 0; background: transparent; overflow-x: hidden; }
+
+    .serif {
+      font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-style: normal !important;
+    }
+    .sans {
+      font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    #app {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .hr-line { border-color: var(--line); }
+
+    /* Subtle tactile film-grain ambiance on dark hero band */
+    .hero-surface {
+      background:
+        radial-gradient(ellipse 60% 55% at 88% 18%, rgba(127, 178, 222, 0.16), transparent 65%),
+        radial-gradient(ellipse 45% 45% at 12% 92%, rgba(186, 105, 71, 0.14), transparent 65%),
+        var(--hero-bg);
+      color: var(--hero-ink);
+    }
+
+    /* Editorial image reveal & smooth zoom */
+    .shot-frame {
+      overflow: hidden;
+      background: var(--bg-sand);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spread:hover .shot-frame img {
+      transform: scale(1.038);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle animated underline */
+    .u-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .u-link::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -3px;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .u-link:hover::after { transform: scaleX(0.45); }
+
+    /* Archive row hover shift */
+    .ledger-row {
+      transition: background-color 0.18s ease, padding-left 0.22s ease;
+    }
+    .ledger-row:hover {
+      background: var(--bg-sand);
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      background: rgba(11, 19, 29, 0.62);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.22s ease;
+    }
+    .drawer-panel {
+      background: var(--panel);
+      color: var(--ink);
+      border-left: 1px solid var(--line);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .fade-in { animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="sans antialiased">
+  <div id="app" class="pal-editorial text-[15px] leading-relaxed">
+
+    <!-- STICKY TOP BAR (Clean Warm Linen) -->
+    <header id="site-header" class="sticky top-0 z-40 border-b hr-line transition-colors" style="background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px);">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 shrink-0">
+          <span class="serif italic text-lg tracking-tight">Nada Nabil<span style="color: var(--clay);">.</span></span>
+          <span class="hidden sm:inline text-[11px] uppercase tracking-[0.16em] border-l hr-line pl-3" style="color: var(--muted);">Product Manager</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.14em]" style="color: var(--muted);" aria-label="Primary">
+          <a href="#work" class="hover:text-[var(--ink)] transition">Work</a>
+          <a href="#career" class="hover:text-[var(--ink)] transition">Career</a>
+          <a href="#archive" id="nav-archive" class="hover:text-[var(--ink)] transition">Index</a>
+          <a href="#process" id="nav-process" class="hover:text-[var(--ink)] transition">Process</a>
+          <a href="#contact" class="hover:text-[var(--ink)] transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Mode Switch -->
+          <div class="inline-flex items-center p-0.5 rounded-full border hr-line text-xs" style="background: var(--panel);">
+            <button id="mode-scan" type="button" onclick="setMode('scan')" class="px-2.5 sm:px-3 py-1 rounded-full font-medium transition whitespace-nowrap">60s Scan</button>
+            <button id="mode-full" type="button" onclick="setMode('full')" class="px-2.5 sm:px-3 py-1 rounded-full font-medium transition whitespace-nowrap">Full Story</button>
+          </div>
+
+          <!-- Warm Blue Tone Dots -->
+          <div class="hidden sm:inline-flex items-center gap-1.5 pl-1">
+            <button type="button" onclick="setPalette('editorial')" data-pal="editorial" title="Warm Blue & Linen (Default)" class="w-4 h-4 rounded-full border hr-line transition" style="background: linear-gradient(135deg, #265780 50%, #F6F1E8 50%);"></button>
+            <button type="button" onclick="setPalette('dusty')" data-pal="dusty" title="Dusty Slate & Sand" class="w-4 h-4 rounded-full border hr-line transition" style="background: linear-gradient(135deg, #38617B 50%, #E8E3DC 50%);"></button>
+            <button type="button" onclick="setPalette('midnight')" data-pal="midnight" title="Full Midnight Blue" class="w-4 h-4 rounded-full border hr-line transition" style="background: linear-gradient(135deg, #0B131D 50%, #7FB2DE 50%);"></button>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden w-8 h-8 rounded-full border hr-line flex items-center justify-center" style="background: var(--panel);">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 5h11M2.5 11h11"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin live mode indicator line -->
+      <div id="mode-strip" class="border-t hr-line text-[11px] tracking-[0.04em]" style="background: var(--blue-soft); color: var(--blue);">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <span id="mode-strip-label">Full Story — Editorial case-study spreads, visual mockups, career rail & 21-project index</span>
+          <button id="mode-strip-btn" type="button" onclick="toggleMode()" class="underline underline-offset-4 font-semibold whitespace-nowrap">Switch to 60s Scan →</button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t hr-line px-5 py-4 space-y-3 text-sm" style="background: var(--panel);">
+        <div class="flex flex-col gap-2">
+          <a href="#work" onclick="toggleMobileMenu(false)" class="py-1">Work</a>
+          <a href="#career" onclick="toggleMobileMenu(false)" class="py-1">Career</a>
+          <a href="#archive" onclick="toggleMobileMenu(false)" class="py-1">Project Index</a>
+          <a href="#process" onclick="toggleMobileMenu(false)" class="py-1">Process</a>
+          <a href="#contact" onclick="toggleMobileMenu(false)" class="py-1 font-medium" style="color: var(--blue);">Contact</a>
+        </div>
+        <div class="flex items-center gap-2 pt-3 border-t hr-line text-xs" style="color: var(--muted);">
+          <span>Tone:</span>
+          <button type="button" onclick="setPalette('editorial')" class="px-2.5 py-1 rounded-full border hr-line">Coastal</button>
+          <button type="button" onclick="setPalette('dusty')" class="px-2.5 py-1 rounded-full border hr-line">Dusty</button>
+          <button type="button" onclick="setPalette('midnight')" class="px-2.5 py-1 rounded-full border hr-line">Midnight</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- PREFERRED HERO SECTION: Bold Operational SaaS Positioning + Live Portfolio Snapshot -->
+      <section class="border-b hr-line" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-14 sm:pb-24">
+
+          <!-- Full Story Hero -->
+          <div id="hero-full" class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center fade-in">
+            <!-- Left Positioning Column -->
+            <div class="lg:col-span-7 space-y-5 min-w-0">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border hr-line text-xs font-medium shadow-sm" style="background: var(--panel);">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background: #22C55E;"></span>
+                <span>Open to Product Manager & UX-Driven Product Roles</span>
+              </div>
+
+              <div class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--blue);">
+                PRODUCT MANAGER · UX & DESIGN ORIGIN · SAAS & DIGITAL PRODUCTS
+              </div>
+
+              <h1 class="text-[40px] sm:text-[54px] lg:text-[62px] font-bold leading-[1.05] tracking-[-0.03em]">
+                Nada Nabil turns<br />
+                complex ideas into<br />
+                <span style="color: var(--blue);">shipped</span> products.
+              </h1>
+
+              <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--muted);">
+                UX-driven Product Manager bridging user research, structured PRDs, and Agile delivery across HealthTech, EdTech, SaaS, and multi-module operational systems.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#work" class="px-6 py-3 rounded-full text-sm font-semibold transition hover:opacity-90" style="background: var(--ink); color: var(--bg);">
+                  View Case Studies
+                </a>
+                <a href="#process" class="px-6 py-3 rounded-full text-sm font-semibold border hr-line transition hover:opacity-85" style="background: var(--panel); color: var(--ink);">
+                  View Process
+                </a>
+                <button type="button" onclick="openCvDrawer()" class="u-link text-sm font-medium ml-1 py-2" style="color: var(--blue);">
+                  Read CV Summary
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Live Portfolio Snapshot Card -->
+            <div class="lg:col-span-5 min-w-0">
+              <div class="relative">
+                <!-- Soft offset accent shadow block -->
+                <div class="hidden sm:block absolute -bottom-3 -right-3 w-36 h-28 rounded-2xl pointer-events-none" style="background: var(--blue-soft);"></div>
+
+                <div class="relative rounded-3xl p-4 sm:p-5 border hr-line shadow-lg space-y-3" style="background: var(--panel);">
+                  <!-- Dark Header Strip -->
+                  <div class="rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs" style="background: var(--ink); color: var(--bg);">
+                    <span class="font-medium opacity-85">Product Leadership</span>
+                    <span class="font-semibold">Live Portfolio Snapshot</span>
+                  </div>
+
+                  <!-- 2-up Metric Boxes -->
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-2xl p-4 border hr-line flex flex-col justify-between gap-3" style="background: var(--bg);">
+                      <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--muted);">PORTFOLIO</div>
+                        <div class="text-xl sm:text-2xl font-bold tracking-tight mt-1">21 Products</div>
+                        <div class="text-xs mt-1 leading-snug" style="color: var(--muted);">HealthTech, EdTech, SaaS & HR</div>
+                      </div>
+                      <div class="h-1.5 w-full rounded-full overflow-hidden" style="background: var(--line);">
+                        <div class="h-full rounded-full" style="width: 82%; background: var(--blue);"></div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl p-4 border hr-line flex flex-col justify-between gap-3" style="background: var(--bg);">
+                      <div>
+                        <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--muted);">TRAJECTORY</div>
+                        <div class="text-xl sm:text-2xl font-bold tracking-tight mt-1">3× Promoted</div>
+                        <div class="text-xs mt-1 leading-snug" style="color: var(--muted);">Design → PO → Product Manager</div>
+                      </div>
+                      <div class="h-1.5 w-full rounded-full overflow-hidden" style="background: var(--line);">
+                        <div class="h-full rounded-full" style="width: 68%; background: var(--blue);"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3 Stacked Detail Rows -->
+                  <div class="rounded-2xl px-4 py-3.5 border hr-line" style="background: var(--bg);">
+                    <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--muted);">DISCOVERY TO PRD</div>
+                    <div class="text-sm font-semibold mt-0.5">User research, flows & clear MVP scoping</div>
+                  </div>
+
+                  <div class="rounded-2xl px-4 py-3.5 border hr-line" style="background: var(--bg);">
+                    <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--muted);">AGILE EXECUTION</div>
+                    <div class="text-sm font-semibold mt-0.5">Backlog prioritization, sprints & QA alignment</div>
+                  </div>
+
+                  <div class="rounded-2xl px-4 py-3.5 border hr-line" style="background: var(--bg);">
+                    <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--muted);">TRACK RECORD</div>
+                    <div class="text-sm font-semibold mt-0.5">Live app-store launches & 8-week client MVPs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 60s Scan Compact Executive Sheet -->
+          <div id="hero-scan" class="hidden fade-in rounded-3xl p-6 sm:p-8 border hr-line" style="background: var(--panel); border-top: 4px solid var(--blue);">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b hr-line">
+              <div class="space-y-1.5">
+                <span class="text-xs uppercase tracking-[0.18em] font-semibold" style="color: var(--clay);">60-Second Recruiter Sheet</span>
+                <h1 class="serif text-3xl sm:text-4xl leading-tight">Nada Nabil Hassan</h1>
+                <p class="text-sm sm:text-base" style="color: var(--muted);">UX-Driven Product Manager · SaaS, HealthTech, EdTech & Multi-Module Platforms</p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <button type="button" onclick="openCvDrawer()" class="px-5 py-2.5 rounded-full text-sm font-medium" style="background: var(--ink); color: var(--bg);">View CV</button>
+                <a href="mailto:nadaa.nabiill23@gmail.com" class="px-5 py-2.5 rounded-full text-sm border hr-line">Email Directly</a>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6 pt-6 text-sm">
+              <div>
+                <div class="text-xs uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--blue);">Current Role</div>
+                <p style="color: var(--muted);">Product Manager at <strong style="color: var(--ink);">Tara Digital</strong> (Jun 2026–Now). Leading 4 consumer products across Egypt & KSA.</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--blue);">Growth Proof</div>
+                <p style="color: var(--muted);">Promoted <strong style="color: var(--clay);">3× at Vconnct</strong>: Sr. Graphic Designer → Product Designer & PO → Associate PM.</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--blue);">Shipped Work</div>
+                <p style="color: var(--muted);">Rosy Calc, Pregnancy App & One More (store live), My Guest MVP (8 wks), 9 site releases.</p>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-[0.12em] font-semibold mb-1.5" style="color: var(--blue);">Core Toolkit</div>
+                <p style="color: var(--muted);"><strong style="color: var(--ink);">Product:</strong> Jira · ClickUp · Notion · Trello · Agile<br /><strong style="color: var(--ink);">UX & Design:</strong> Figma · FigJam · Adobe XD · Illustrator · Photoshop</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SELECTED WORK: ALTERNATING EDITORIAL MAGAZINE SPREADS -->
+      <section id="work" class="py-16 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b hr-line mb-14 sm:mb-20">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-2" style="color: var(--clay);" id="work-kicker">Selected Work · 01 — 05</p>
+              <h2 class="serif text-4xl sm:text-5xl lg:text-6xl tracking-[-0.025em]" id="work-title">Five products.<br class="hidden sm:block" /> Framed by real decisions.</h2>
+            </div>
+            <p class="text-sm max-w-xs" style="color: var(--muted);" id="work-sub">
+              Click any spread to open its complete in-page brief — challenge, decision, scope, and mockup.
+            </p>
+          </div>
+
+          <div id="work-container"></div>
+        </div>
+      </section>
+
+      <!-- CAREER CHAPTERS (Open Sand Band, NO Card Soup) -->
+      <section id="career" class="py-16 sm:py-28 border-t hr-line" style="background: var(--bg-sand);">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="pb-8 border-b hr-line mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-2" style="color: var(--blue);" id="career-kicker">Career Evolution</p>
+              <h2 class="serif text-4xl sm:text-5xl tracking-[-0.02em]" id="career-title">From pixel craft to product ownership.</h2>
+            </div>
+            <p class="text-sm max-w-xs" style="color: var(--muted);" id="career-sub">Experience and shipped products live together here — select any chapter.</p>
+          </div>
+
+          <!-- Full Story Career View -->
+          <div id="career-full-view" class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-4 lg:sticky lg:top-28 flex lg:flex-col gap-1 overflow-x-auto no-scrollbar pb-2 lg:pb-0" id="career-tabs"></div>
+            <div class="lg:col-span-8 min-w-0" id="career-panel"></div>
+          </div>
+
+          <!-- 60s Scan Compact Career Ledger -->
+          <div id="career-scan-view" class="hidden divide-y fade-in" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);"></div>
+        </div>
+      </section>
+
+      <!-- FULL PROJECT INDEX (Pure Hairline Editorial Ledger) -->
+      <section id="archive" class="py-16 sm:py-28 border-t hr-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div id="archive-full-view">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-2" style="color: var(--blue);">Complete Archive</p>
+                <h2 class="serif text-4xl sm:text-5xl tracking-[-0.02em]">Index of all 21 products.</h2>
+              </div>
+              <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs uppercase tracking-[0.1em]" id="archive-filters"></div>
+            </div>
+
+            <div class="hidden md:grid grid-cols-12 gap-4 pb-3 border-b text-[11px] uppercase tracking-[0.14em]" style="border-color: var(--line-strong); color: var(--muted);">
+              <div class="col-span-1">No.</div>
+              <div class="col-span-4">Product</div>
+              <div class="col-span-2">Company</div>
+              <div class="col-span-2">Domain</div>
+              <div class="col-span-2">Status</div>
+              <div class="col-span-1 text-right">Brief</div>
+            </div>
+            <div id="archive-rows" class="divide-y" style="border-color: var(--line); border-bottom: 1px solid var(--line);"></div>
+          </div>
+
+          <!-- Scan Teaser -->
+          <div id="archive-scan-teaser" class="hidden py-6 border-y hr-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-in">
+            <div>
+              <div class="serif text-2xl">21 projects & 4-step process tucked away</div>
+              <div class="text-sm mt-1" style="color: var(--muted);">Switch to Full Story to inspect the editorial mockups, Hayah, Pregnancy App, My Guest & full index.</div>
+            </div>
+            <button type="button" onclick="setMode('full')" class="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap self-start sm:self-center" style="background: var(--blue); color: #FAF8F4;">
+              Open Full Story →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS BAND (Deep Warm Navy Rhythm Shift!) -->
+      <section id="process" class="hero-surface py-16 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b mb-12" style="border-color: var(--hero-line);">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-2" style="color: var(--clay);">Methodology</p>
+              <h2 class="serif text-4xl sm:text-5xl tracking-[-0.02em]">How unclear ideas ship.</h2>
+            </div>
+            <p class="text-sm max-w-xs" style="color: var(--hero-muted);">Four repeatable phases grounded in actual product work.</p>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-8" id="process-grid"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT, CAPABILITIES & CERTIFICATIONS (Editorial Ledger before Finale) -->
+      <section id="credentials" class="py-16 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <div id="credentials-full" class="space-y-16">
+            <div class="grid lg:grid-cols-12 gap-12">
+              <div class="lg:col-span-5 space-y-5">
+                <p class="text-xs uppercase tracking-[0.18em] font-semibold" style="color: var(--blue);">Profile</p>
+                <h2 class="serif text-3xl sm:text-4xl leading-tight">Design intuition meets engineering rigor.</h2>
+                <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--muted);">
+                  I started in graphic and UI design, grew into UX research and product ownership, and now lead product lifecycles. That journey lets me translate business goals into clear PRDs, realistic scopes, and interfaces users immediately understand.
+                </p>
+                <div class="pt-5 border-t hr-line">
+                  <div class="text-xs uppercase tracking-[0.14em]" style="color: var(--muted);">Education</div>
+                  <div class="font-semibold mt-1">B.A. in Graphic Design</div>
+                  <div class="text-sm" style="color: var(--muted);">Higher Institute of Applied Arts · 6th of October, Egypt</div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 grid sm:grid-cols-2 gap-x-10 gap-y-8 border-t lg:border-t-0 lg:border-l pt-8 lg:pt-0 lg:pl-12 hr-line">
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">01 · Product & Strategy</h3>
+                  <p class="text-sm leading-relaxed" style="color: var(--muted);">Product Strategy, Roadmapping, Prioritization, Backlog Management, PRDs, User Stories, Acceptance Criteria.</p>
+                </div>
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">02 · Discovery & UX</h3>
+                  <p class="text-sm leading-relaxed" style="color: var(--muted);">User Research, Competitor Analysis, Problem Framing, User Flows, Wireframing, Usability Testing, Design Systems.</p>
+                </div>
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">03 · Delivery & Metrics</h3>
+                  <p class="text-sm leading-relaxed" style="color: var(--muted);">Agile & Scrum, Sprint Planning, Refinement, Release Tracking, KPIs, Adoption, Engagement, Retention.</p>
+                </div>
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">04 · Daily Toolkit</h3>
+                  <p class="text-sm leading-relaxed" style="color: var(--muted);"><strong style="color: var(--ink);">Product & Delivery:</strong> Jira · ClickUp · Notion · Trello · Agile / Scrum</p>
+                  <p class="text-sm leading-relaxed mt-1" style="color: var(--muted);"><strong style="color: var(--ink);">UX & Design:</strong> Figma · FigJam · Adobe XD · Illustrator · Photoshop</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications hairline ledger -->
+            <div class="pt-10 border-t hr-line">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+                <h3 class="serif text-2xl sm:text-3xl">Certifications & Training</h3>
+                <span class="text-xs uppercase tracking-[0.14em]" style="color: var(--muted);">07 Programs · 2024 — 2025</span>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 border-t hr-line pt-6" id="certs-grid"></div>
+            </div>
+          </div>
+
+          <!-- Compact Credentials for 60s Scan -->
+          <div id="credentials-scan" class="hidden grid md:grid-cols-2 gap-8 py-4 border-y hr-line fade-in">
+            <div>
+              <div class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">Education & Key Certs</div>
+              <p class="text-sm leading-relaxed" style="color: var(--muted);">B.A. Graphic Design · <strong style="color: var(--ink);">IBM Product Manager</strong> · <strong style="color: var(--ink);">Google Project Mgmt & UX</strong> · ALX AI Essentials.</p>
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-[0.14em] font-semibold mb-2" style="color: var(--blue);">Toolkit</div>
+              <p class="text-sm leading-relaxed" style="color: var(--muted);"><strong style="color: var(--ink);">Product & Delivery:</strong> Jira · ClickUp · Notion · Trello · Agile / Scrum</p>
+              <p class="text-sm leading-relaxed mt-1" style="color: var(--muted);"><strong style="color: var(--ink);">UX & Design:</strong> Figma · FigJam · Adobe XD · Illustrator · Photoshop</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONUMENTAL CONTACT FINALE -->
+      <section id="contact" class="hero-surface pt-20 sm:pt-32 pb-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+          <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-5" style="color: var(--clay);">Available for Product Roles & Collaborations</p>
+          <h2 class="serif text-[48px] sm:text-[78px] lg:text-[108px] leading-[0.95] tracking-[-0.03em] mb-10">
+            Let's talk <span class="italic font-normal" style="color: var(--hero-accent);">product</span><span style="color: var(--clay);">.</span>
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-4 pb-16 border-b" style="border-color: var(--hero-line);">
+            <a href="mailto:nadaa.nabiill23@gmail.com" class="px-6 py-3 rounded-full text-sm font-medium transition hover:opacity-90" style="background: var(--hero-ink); color: var(--hero-bg);">
+              nadaa.nabiill23@gmail.com
+            </a>
+            <button type="button" onclick="copyEmail()" class="px-5 py-3 rounded-full text-sm border transition hover:opacity-85" style="border-color: var(--hero-line); color: var(--hero-ink);">
+              <span class="copy-email-label">Copy Email</span>
+            </button>
+            <button type="button" onclick="openCvDrawer()" class="px-5 py-3 rounded-full text-sm border transition hover:opacity-85" style="border-color: var(--hero-line); color: var(--hero-ink);">
+              View CV Summary
+            </button>
+            <a href="tel:+201017767738" class="px-5 py-3 rounded-full text-sm border transition hover:opacity-85" style="border-color: var(--hero-line); color: var(--hero-ink);">
+              +20 101 776 7738
+            </a>
+          </div>
+
+          <footer class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs uppercase tracking-[0.12em]" style="color: var(--hero-muted);">
+            <span>© Nada Nabil Hassan · Giza, Egypt</span>
+            <div class="flex flex-wrap gap-6">
+              <a href="https://linkedin.com/in/nadanabil" target="_blank" rel="noopener" class="hover:text-white transition">LinkedIn ↗</a>
+              <a href="https://behance.net/nadanabil" target="_blank" rel="noopener" class="hover:text-white transition">Behance ↗</a>
+              <a href="https://www.figma.com/design/tn8Eb2ntUiRvD0kyCWY4CS/Nada-s-work?node-id=785-3754&t=7mOMCgvtin5MsMhh-1" target="_blank" rel="noopener" class="hover:text-white transition">Figma ↗</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- IN-PAGE EDITORIAL CASE STUDY DRAWER -->
+    <div id="drawer-root" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div id="drawer-backdrop" onclick="closeDrawer()" class="drawer-backdrop absolute inset-0 opacity-0"></div>
+      <aside id="drawer-panel" class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-2xl overflow-y-auto translate-x-full flex flex-col">
+        <div class="sticky top-0 z-10 flex items-center justify-between px-6 sm:px-8 py-4 border-b hr-line" style="background: var(--panel);">
+          <span id="drawer-kicker" class="text-[11px] font-semibold uppercase tracking-[0.16em]" style="color: var(--blue);">Case Study</span>
+          <button type="button" onclick="closeDrawer()" aria-label="Close" class="text-xs uppercase tracking-[0.12em] px-3 py-1 rounded-full border hr-line hover:opacity-75">Close ✕</button>
+        </div>
+        <div id="drawer-content" class="flex-1"></div>
+        <div id="drawer-footer" class="sticky bottom-0 px-6 sm:px-8 py-4 border-t hr-line flex items-center justify-between gap-4" style="background: var(--panel-sub);"></div>
+      </aside>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-medium shadow-xl" style="background: var(--hero-bg); color: var(--hero-ink); border: 1px solid var(--hero-line);">
+      Copied: nadaa.nabiill23@gmail.com
+    </div>
+  </div>
+
+  <script>
+    const IMAGES = {
+      ROSY: "assets/images/rosy-calc.jpg",
+      QUDRATO: "assets/images/qudrato.jpg",
+      ONEMORE: "assets/images/one-more.jpg",
+      PREGNANCY: "assets/images/pregnancy-app.jpg",
+      COZYLOOPS: "assets/images/cozy-loops.jpg",
+      YOZO: "assets/images/yozo.jpg",
+      GORILLA: "assets/images/gorilla-productions.jpg",
+      HAYAH: "assets/images/hayah.jpg"
+    };
+
+    const PROJECTS = [
+      {
+        id: 'rosy-calc', flagship: true, num: '01',
+        title: 'Rosy Calc', subtitle: 'Period tracking app redesign',
+        company: 'Tara Digital', domain: 'HealthTech', role: 'Product Manager / UX',
+        status: 'Live on Store', type: 'live', image: IMAGES.ROSY,
+        metric: '48 flows mapped & shipped',
+        headline: 'Redesigning every flow of a period tracking app, all the way to Google Play & App Store.',
+        problem: 'Existing cycle-tracking journeys had gaps and inconsistencies that made daily logging feel fragmented for users.',
+        approach: 'Audited the entire product, mapped 18 redesigned existing flows alongside 30 net-new flows, and wrote structured tasks and acceptance criteria across design and development.',
+        decision: 'Prioritized cohesive end-to-end flow clarity before adding secondary features — letting the core experience ship cleanly to production.',
+        outcome: 'Launched live on Google Play and the App Store in November 2026.',
+        deliverables: ['18 Redesigned Flows', '30 New Flows', 'Task Specs', 'QA Follow-up', 'Store Launch']
+      },
+      {
+        id: 'qudrato', flagship: true, num: '02',
+        title: 'Qudrato', subtitle: 'Saudi Qudrat exam prep app',
+        company: 'Tara Digital', domain: 'EdTech', role: 'PM / Owner / UX',
+        status: 'Restructure Ongoing', type: 'prog', image: IMAGES.QUDRATO,
+        metric: 'Skip-test activation branch',
+        headline: 'Removing onboarding friction for Saudi secondary-school exam preparation.',
+        problem: 'Subscription exam-prep apps lose motivated students early when forced placement tests delay their first moment of real practice.',
+        approach: 'Defined the full learning ecosystem: placement test, daily challenge, full simulated exam, question bank, gamification, and subscription entitlement logic.',
+        decision: 'Let new students skip the placement test and jump directly into practice and daily challenges to protect activation.',
+        outcome: 'Earlier version released; currently leading product restructuring and flow redesign.',
+        deliverables: ['Placement Logic', 'Daily Challenge', 'Question Bank', 'Gamification', 'Subscriptions']
+      },
+      {
+        id: 'one-more', flagship: true, num: '03',
+        title: 'One More', subtitle: 'Sports lifestyle & shopping app',
+        company: 'Freelance · 2026', domain: 'Sports & Lifestyle', role: 'PM / Product Designer',
+        status: 'Live on Store', type: 'live', image: IMAGES.ONEMORE,
+        metric: '20 cycles · 14-section spec',
+        headline: 'Unifying sports commerce, bookings, wallet, and loyalty inside one cohesive app.',
+        problem: 'Blending e-commerce, sports activities, gift cards, and loyalty points easily creates overlapping navigation and ambiguous financial rules.',
+        approach: 'Defined the product across 20 cycles using one consistent 14-section template while designing all mobile UI screens.',
+        decision: 'Three strict product rules: Activities as a parent module, Gift Cards flow into wallet, and Loyalty Points are never cash.',
+        outcome: 'Launched live on the store with unified navigation, wallet logic, and screen designs.',
+        deliverables: ['20 Cycles Docs', '14-Section Spec', 'Wallet Rules', 'Loyalty Rules', 'Full UI Design']
+      },
+      {
+        id: 'pregnancy-app', flagship: true, num: '04',
+        title: 'Pregnancy App', subtitle: 'Milestone-based tracking (KSA)',
+        company: 'Tara Digital', domain: 'HealthTech', role: 'Product Manager / UX',
+        status: 'Live on Store', type: 'live', image: IMAGES.PREGNANCY,
+        metric: '77 flows · KSA market',
+        headline: 'Designing a week-by-week pregnancy tracking journey adapted for the Saudi market.',
+        problem: 'Expecting mothers need calm weekly fetal growth visuals, symptom tracking, and timely reminders tailored to local cultural expectations.',
+        approach: 'Defined MVP scope, weekly milestone timeline, anatomy/growth views, symptom logs, notification scenarios, and birth-status transition rules across 77 flows.',
+        decision: 'Separated the Baby & Mom Store into specification-only scope so the core tracking experience launched cleanly without e-commerce delays.',
+        outcome: 'Core pregnancy tracking app is live on the store; Baby & Mom Store documented for future phase.',
+        deliverables: ['77 Flows', 'Weekly Timeline', 'Notifications Matrix', 'Birth-Status Rules', 'Store Launch']
+      },
+      {
+        id: 'cozy-loops', flagship: true, num: '05',
+        title: 'Cozy Loops', subtitle: 'Handmade & artisan marketplace (MENA)',
+        company: 'Capstone · Product & UX', domain: 'E-commerce · Marketplace', role: 'Product Manager / UX Designer',
+        status: 'Capstone · Case Study', type: 'prog', image: IMAGES.COZYLOOPS,
+        metric: '5 competitors · Dual SWOT · 6 problem statements',
+        headline: 'Designing a hyperlocal two-sided handmade marketplace for Egypt & MENA artisans and buyers.',
+        problem: 'Buyers struggle to trust handmade authenticity and request custom orders via messy DMs, while small artisans get buried under mass-produced listings on generic platforms.',
+        approach: 'Conducted stakeholder Q&A, buyer & seller user interviews, a 5-competitor benchmark (Etsy, Souq Fann, Jumia Handmade, Noon Mahali, Social Shops), dual Business + UI/UX SWOT analyses, 5W&H problem framing, and two-sided personas.',
+        decision: 'Positioned Cozy Loops around verified handmade-only curation, structured custom-order flows (eliminating manual DMs), artisan storytelling storefronts, and lower seller fees tailored to Egypt & MENA.',
+        outcome: 'Full discovery, product strategy, and complete web e-commerce UI designed end-to-end.',
+        deliverables: ['Stakeholder & User Interviews', '5-Competitor Benchmark', 'Business & UX SWOT', 'Buyer & Seller Personas', '5W&H Problem Framing'],
+        researchCard: true
+      },
+      { id: 'hayah', flagship: false, num: '06', image: IMAGES.HAYAH, title: 'Hayah', subtitle: 'Structured community platform', company: 'Tara Digital', domain: 'Community', role: 'PM / Owner / UX', status: 'In Implementation', type: 'prog', headline: 'Turning a complex community vision into a developer-ready product.', problem: 'Community apps balloon quickly without strict module boundaries.', approach: 'Structured 17 functional areas, 21 epics, business rules, and 103 user flows from day one.', decision: 'Locked a clear MVP boundary prior to engineering handoff.', outcome: 'Design finished; active implementation in progress.', deliverables: ['17 Areas', '21 Epics', '103 User Flows', 'Business Rules', 'MVP Scope'] },
+      { id: 'regimat', flagship: false, num: '07', title: 'Regimat', subtitle: 'Fitness & nutrition app', company: 'Tara Digital', domain: 'HealthTech', role: 'Product Manager', status: 'Structure & Docs', type: 'arch', headline: 'Structuring diet, nutrition, and calorie tracking for daily habit engagement.', problem: 'Nutrition apps suffer high drop-off when meal logging feels tedious.', approach: 'Focused on simplifying product structure, docs, and daily engagement flows.', decision: 'Made low-friction logging the central spec constraint.', outcome: 'Structure & documentation completed.', deliverables: ['Product Structure', 'Feature Docs', 'Habit Flows'] },
+      { id: 'my-guest', flagship: false, num: '08', title: 'My Guest', subtitle: 'Hotel guest services client app', company: 'TOT Platform', domain: 'SaaS & Enterprise', role: 'Product Manager', status: 'MVP Delivered', type: 'live', headline: 'Delivering a hospitality guest-services MVP on an 8-week schedule.', problem: 'Hospitality clients needed a fast mobile MVP without scope creep derailing launch.', approach: 'Prioritized backlog, separated MVP workflows from enhancements, and ran an 8-week plan.', decision: 'Time-boxed scope around core guest requests to lock client sign-off.', outcome: 'MVP delivered to client on schedule.', deliverables: ['8-Week Plan', 'Prioritized Backlog', 'Enhancements', 'Client MVP'] },
+      { id: 'hr-system', flagship: false, num: '09', title: 'HR Management System', subtitle: 'Enterprise HR operations module', company: 'TOT Platform', domain: 'SaaS & Enterprise', role: 'Product Manager', status: 'Enterprise System', type: 'arch', headline: 'Product management for an enterprise HR management system.', problem: 'Details to be expanded from project files once attached.', approach: 'Managed product requirements, workflows, and stakeholder alignment across HR operations.', decision: 'Details to be expanded from project files once attached.', outcome: 'Part of the operational systems owned at TOT Platform.', deliverables: ['PRDs', 'Workflows', 'Backlog & Specs'] },
+      { id: 'access-system', flagship: false, num: '10', title: 'Access Management System', subtitle: 'Permissions & access control system', company: 'TOT Platform', domain: 'SaaS & Enterprise', role: 'Product Manager', status: 'Enterprise System', type: 'arch', headline: 'Product management for an enterprise access management system.', problem: 'Details to be expanded from project files once attached.', approach: 'Defined operational requirements, roles/access workflows, and technical specs with business stakeholders.', decision: 'Details to be expanded from project files once attached.', outcome: 'Part of the operational systems owned at TOT Platform.', deliverables: ['Access Control Specs', 'Workflows', 'Stakeholder Alignment'] },
+      { id: 'parking', flagship: false, num: '11', title: 'Parking System', subtitle: 'Entry-to-exit smart parking', company: 'TOT Platform', domain: 'SaaS & Enterprise', role: 'Product Manager', status: 'Foundation Work', type: 'arch', headline: 'Smart parking operations from gate entry to payment and reporting.', problem: 'Hardware gates, digital tickets, pricing, and audits had to stay synchronized.', approach: 'Mapped end-to-end operational flows, payments, and reporting dashboards.', decision: 'Prioritized exception flows (lost tickets, overrides) early.', outcome: 'Foundation specification completed.', deliverables: ['Gate Flows', 'Ticketing', 'Payments', 'Reporting'] },
+      { id: 'ecommerce', flagship: false, num: '12', title: 'E-commerce (MENA)', subtitle: 'Modular store + CMS dashboard', company: 'TOT Platform', domain: 'SaaS & Enterprise', role: 'Product Manager', status: 'Foundation Work', type: 'arch', headline: 'Modular online store platform built for MENA businesses.', problem: 'Merchants needed a flexible CMS storefront integrating with TOT enterprise modules.', approach: 'Defined catalog, order, storefront, and CMS dashboard specs.', decision: 'Kept integration touchpoints modular for standalone or bundled adoption.', outcome: 'Foundation specification completed.', deliverables: ['Storefront Scope', 'CMS Dashboard', 'Integrations'] },
+      { id: 'vconnct-web', flagship: false, num: '13', title: 'Vconnct Website', subtitle: 'CMS plan, redesign & 9 releases', company: 'Vconnct', domain: 'SaaS & Enterprise', role: 'Associate PM / Designer', status: '9 Releases', type: 'live', headline: 'Owning the company website from Zoom benchmark through nine releases.', problem: 'Site needed stronger SaaS positioning, CMS scalability, and predictable cadence.', approach: 'Benchmarked against Zoom, specified CMS, wrote stories, designed pages, oversaw QA.', decision: 'Shipped iteratively across 9 releases (5.7.0 → 6.5.0) instead of a risky relaunch.', outcome: 'Nine documented releases shipped.', deliverables: ['Zoom Benchmark', 'CMS Plan', 'UI Design', '9 Releases'] },
+      { id: 'super-app', flagship: false, num: '14', title: 'Vconnct Super App', subtitle: 'Scoped, designed & pivoted', company: 'Vconnct', domain: 'Community', role: 'PO / Designer', status: 'Did Not Launch', type: 'arch', headline: 'Navigating product ownership through a late technology shift.', problem: 'Multi-service super apps carry high scope and dependency risk.', approach: 'Scoped, prioritized, designed UX/UI, and followed up with developers.', decision: 'Adapted scope priorities around a late technology change.', outcome: 'Candidly documented: did not launch due to strategic/tech pivot.', deliverables: ['Scope Framing', 'Prioritization', 'UI Design', 'Pivot Adaptation'] },
+      { id: 'vconnct-enterprise', flagship: false, num: '15', title: 'Vconnct Enterprise', subtitle: 'Enterprise platform track', company: 'Vconnct', domain: 'SaaS & Enterprise', role: 'Product / UX', status: 'Separate Project', type: 'arch', headline: 'Dedicated product & UX work on Vconnct Enterprise.', problem: 'Details to be refined based on your notes/files.', approach: 'Contributed to enterprise platform discovery, UX consistency, and delivery alignment.', decision: 'Kept as an independent product track separate from Meet and internal CMS.', outcome: 'Part of the Vconnct SaaS product portfolio.', deliverables: ['Enterprise UX', 'Product Oversight'] },
+      { id: 'vconnct-meet', flagship: false, num: '16', title: 'Vconnct Meet', subtitle: 'Meetings & collaboration platform', company: 'Vconnct', domain: 'SaaS & Enterprise', role: 'Product / UX', status: 'Separate Project', type: 'arch', headline: 'Dedicated work on Vconnct Meet.', problem: 'Details to be refined based on your notes/files.', approach: 'Supported product and UX initiatives for the meetings platform as its own distinct product.', decision: 'Tracked separately from Enterprise and CMS tools.', outcome: 'Part of the Vconnct SaaS product portfolio.', deliverables: ['Meet UX', 'Product Follow-up'] },
+      { id: 'vconnct-inmate', flagship: false, num: '17', title: 'Inmate (Visitation)', subtitle: 'Visitation system — design & oversight', company: 'Vconnct', domain: 'SaaS & Enterprise', role: 'Designer / Oversight', status: 'Separate Project', type: 'arch', headline: 'Visitation platform: design first, then product oversight.', problem: 'Dedicated visitation workflow requiring clear UX and ongoing delivery oversight.', approach: 'Started on interface design, then transitioned to product oversight.', decision: 'Documented independently from other Vconnct tracks.', outcome: 'Delivered design & oversight phase.', deliverables: ['UI/UX Design', 'Product Oversight'] },
+      { id: 'internal-cms', flagship: false, num: '18', title: 'Internal Tools (CMS)', subtitle: 'Open-source CMS research', company: 'Vconnct', domain: 'SaaS & Enterprise', role: 'Product Research', status: 'Research Track', type: 'arch', headline: 'Evaluating open-source CMS options for internal tooling.', problem: 'Internal teams needed flexible content tools without building everything from scratch.', approach: 'Researched and assessed open-source CMS options for internal use.', decision: 'Assessed ready-made open-source options early to avoid unnecessary custom engineering.', outcome: 'Delivered CMS research recommendations.', deliverables: ['CMS Research', 'Tool Comparison'] },
+      { id: 'in-mind', flagship: false, num: '19', title: 'In Mind', subtitle: 'Web & application design (Design-only)', company: 'Freelance · Design', domain: 'SaaS & Enterprise', role: 'UX/UI Designer', status: 'Design Only', type: 'arch', headline: 'Translating client requirements into unified web & mobile interface design.', problem: 'Design-only engagement focused on cohesive visual language across web and app.', approach: 'Paired visual clarity with structured UX/UI screen flows.', decision: 'Used reusable interface patterns so web and mobile stayed unmistakably unified.', outcome: 'Complete UI/UX design package delivered.', deliverables: ['Web UI', 'Mobile UI', 'Design Only'] },
+      { id: 'gorilla-productions', flagship: false, num: '20', image: IMAGES.GORILLA, liveUrl: 'https://gorillaproductions.film/', title: 'Gorilla Productions', subtitle: 'Film production house website (Design-only)', company: 'Freelance · Design', domain: 'Media & Web Design', role: 'UX/UI Designer', status: 'Live · Design Only', type: 'live', headline: 'Cinematic portfolio & showreel website for a Cairo & Riyadh creative production house.', problem: 'Design-only engagement: Gorilla Productions needed a bold, dark-cinematic web presence to showcase commercials, music videos, and brand films.', approach: 'Designed the full responsive website experience (Home, Our Work filterable reel, Project Details, About, and Contact) with zero PM cycles/docs.', decision: 'Paired high-contrast dark film-reel frames with clean editorial typography and instant commercial/music-video filtering.', outcome: 'Website launched live at gorillaproductions.film.', deliverables: ['Home & Showreel UI', 'Work & Filter Grid', 'Project Detail Pages', 'Design Only'] },
+      { id: 'yozo', flagship: false, num: '21', image: IMAGES.YOZO, title: 'Yozo', subtitle: 'Chat-based campaign & credit UX (Task)', company: 'Design Challenge', domain: 'SaaS & Enterprise', role: 'UX Designer', status: 'Case Study · Concept', type: 'prog', headline: 'Preventing silent campaign failures through proactive balance alerts, cost estimation & subscription interception.', problem: 'Merchants on chat-based campaign platforms suffered silent mid-send failures, unclear campaign costs, and dead-end subscription gaps.', approach: 'Designed a 4-part in-chat system: predictive balance alerts (<24h / <3h / pause-resume), instant cost range estimation with channel presets, moment-of-intent subscription interception, and recommended top-ups — complete with edge cases, user stories, and success metrics.', decision: 'Prioritized chat-first inline actions, cost ranges over false precision, interception over hard blocking, and partial-send continuity over full stops.', outcome: 'Delivered a 52-slide UX & Product case study with full edge-case logic, user stories, and interactive chat UI.', deliverables: ['Predictive Alerts', 'Cost Estimation UX', 'Subscription Interception', 'User Stories & Edge Cases', 'Chat UI'] }
+    ];
+
+    const CAREER = [
+      {
+        id: 'tara', company: 'Tara Digital', period: 'Jun 2026 – Present', role: 'Product Manager',
+        meta: 'Digital Products & Tech Solutions · Remote',
+        summary: 'Leading discovery, UX flows, requirements, and delivery across four consumer domains targeting Egypt and Saudi Arabia.',
+        points: [
+          'Own Rosy Calc & Pregnancy App through live Google Play and App Store releases.',
+          'Lead Qudrato (Saudi secondary exam prep) covering learning flows and subscription logic.',
+          'Structured Hayah community platform from zero: 21 epics, 103 flows, MVP scope.',
+          'Guide Regimat nutrition & calorie tracking product direction.'
+        ],
+        linked: ['rosy-calc', 'qudrato', 'hayah', 'pregnancy-app', 'regimat']
+      },
+      {
+        id: 'tot', company: 'TOT Platform', period: 'Nov 2025 – May 2026', role: 'Product Manager',
+        meta: 'Enterprise & Digital Solutions · Giza, Egypt',
+        summary: 'Managed multiple separate enterprise systems including My Guest, HR Management, Access Management, Parking, and E-commerce.',
+        points: [
+          'Delivered My Guest (hotel guest services) MVP on a disciplined 8-week plan.',
+          'Authored PRDs, user stories, workflows, and acceptance criteria across HR, Access Management, Parking, and E-commerce systems.',
+          'Facilitated sprint planning, backlog refinement, and Agile/Scrum delivery.'
+        ],
+        linked: ['my-guest', 'hr-system', 'access-system', 'parking', 'ecommerce']
+      },
+      {
+        id: 'vconnct', company: 'Vconnct', period: 'Oct 2022 – Oct 2025', role: '3× Promoted · Design → PO → APM',
+        meta: 'SaaS & Digital Platforms · Egypt',
+        summary: 'Earned three progressive roles inside one company over three years — turning visual craft into strategic product ownership.',
+        promotions: [
+          { title: 'Associate Product Manager', dates: 'Jul 2024 – Oct 2025', note: 'Owned website redesign (Zoom benchmark, CMS plan, 9 releases: 5.7.0 → 6.5.0). Tracked adoption & retention.' },
+          { title: 'Product Designer & PO', dates: 'Nov 2023 – Jun 2024', note: 'Scoped & designed Super App through late tech pivot.' },
+          { title: 'Senior Graphic Designer', dates: 'Oct 2022 – Oct 2023', note: 'Built UI/UX and scalable Figma design system components aligned with engineering.' }
+        ],
+        points: [
+          'Bridged product strategy, usability testing, and engineering execution across separate product lines.',
+          'Ran gap analyses and open-source CMS research for internal tools.'
+        ],
+        linked: ['vconnct-web', 'super-app', 'vconnct-enterprise', 'vconnct-meet', 'vconnct-inmate', 'internal-cms']
+      },
+      {
+        id: 'freelance-2026', company: 'Freelance Product & UX', period: 'Independent · Ongoing', role: 'Product Manager & UX/UI Designer',
+        meta: 'Independent Client Products · Egypt',
+        summary: 'Independent client engagements spanning end-to-end product & UX work (One More) alongside dedicated UI/UX design-only projects.',
+        points: [
+          'End-to-end product definition (20 cycles, 14-section spec) & full UI design for One More (live on the store).',
+          'Dedicated UI/UX & visual design-only engagements (Gorilla Productions, In Mind & additional client projects) without PM cycles/docs.'
+        ],
+        linked: ['one-more', 'yozo', 'gorilla-productions', 'in-mind']
+      },
+      {
+        id: 'agency-2019', company: 'Agency & Design Foundation', period: '2019 – 2022', role: 'UX/UI & Visual Designer',
+        meta: 'Variance · ZDS · Adcom Egypt · Black & White Magazine',
+        summary: 'Delivered digital, UX/UI, branding, and visual design solutions across multiple client projects and industries.',
+        points: [
+          'Translated client and business requirements into user-focused digital experiences.',
+          'Built a strong foundation in UX, visual communication, and product thinking.'
+        ],
+        linked: []
+      }
+    ];
+
+    const PROCESS = [
+      { num: '01', title: 'Discover', note: 'Understand the real problem via research, stakeholder interviews, and competitor benchmarks.', ex: 'Tara Digital · TOT Platform' },
+      { num: '02', title: 'Define', note: 'Frame scope, map user flows, write PRDs, and make explicit MVP trade-offs.', ex: 'Hayah (103 flows) · Qudrato' },
+      { num: '03', title: 'Deliver', note: 'Turn strategy into Jira stories, sprint rituals, QA follow-ups, and clean releases.', ex: 'Rosy Calc · My Guest · Vconnct' },
+      { num: '04', title: 'Iterate', note: 'Synthesize user feedback, watch retention, and adapt fast when constraints shift.', ex: 'Qudrato Restructure · Super App' }
+    ];
+
+    const CERTS = [
+      { title: 'Product Manager Professional Certificate', issuer: 'IBM · Coursera', date: 'PM Track' },
+      { title: 'Foundations of Project Management', issuer: 'Google · Coursera', date: 'Dec 2024' },
+      { title: 'Foundations of UX Design', issuer: 'Google · Coursera', date: 'Jun 2024' },
+      { title: 'AI Career Essentials', issuer: 'ALX', date: 'Sep 2024' },
+      { title: 'Design Tokens 101', issuer: 'Osama Eldrieny', date: 'Oct 2025' },
+      { title: 'UI/UX Design Training Program', issuer: 'KIMIT Academy', date: 'Sep 2025' },
+      { title: 'UI/UX Bootcamp', issuer: 'KIMIT Academy', date: 'Sep 2025' }
+    ];
+
+    let state = { mode: 'full', palette: 'editorial', company: 'vconnct', domain: 'All' };
+
+    function statusStyle(type) {
+      if (type === 'live') return 'background: var(--live-bg); color: var(--live-ink);';
+      if (type === 'prog') return 'background: var(--prog-bg); color: var(--prog-ink);';
+      return 'background: var(--arch-bg); color: var(--arch-ink);';
+    }
+
+    function setPalette(p) {
+      state.palette = p;
+      const app = document.getElementById('app');
+      app.classList.remove('pal-editorial', 'pal-dusty', 'pal-midnight');
+      app.classList.add('pal-' + p);
+      document.querySelectorAll('[data-pal]').forEach(btn => {
+        btn.style.outline = btn.dataset.pal === p ? '2px solid var(--blue)' : 'none';
+        btn.style.outlineOffset = '2px';
+      });
+    }
+
+    function toggleMode() { setMode(state.mode === 'scan' ? 'full' : 'scan'); }
+
+    function setMode(mode) {
+      state.mode = mode;
+      const scan = mode === 'scan';
+
+      const bScan = document.getElementById('mode-scan');
+      const bFull = document.getElementById('mode-full');
+      bScan.style.background = scan ? 'var(--ink)' : 'transparent';
+      bScan.style.color = scan ? 'var(--bg)' : 'var(--muted)';
+      bFull.style.background = !scan ? 'var(--ink)' : 'transparent';
+      bFull.style.color = !scan ? 'var(--bg)' : 'var(--muted)';
+
+      const strip = document.getElementById('mode-strip');
+      strip.style.background = scan ? 'var(--clay-soft)' : 'var(--blue-soft)';
+      strip.style.color = scan ? 'var(--clay)' : 'var(--blue)';
+      document.getElementById('mode-strip-label').textContent = scan
+        ? '60s Scan active — Condensed executive sheet, compact lists, archive & process tucked away'
+        : 'Full Story active — Editorial spreads, art-directed mockups, career chapters & 21-project index';
+      document.getElementById('mode-strip-btn').textContent = scan ? 'Switch to Full Story →' : 'Switch to 60s Scan →';
+
+      document.getElementById('hero-full').classList.toggle('hidden', scan);
+      document.getElementById('hero-scan').classList.toggle('hidden', !scan);
+      document.getElementById('work-kicker').textContent = scan ? 'Top 5 Highlights' : 'Selected Work · 01 — 05';
+      document.getElementById('work-title').innerHTML = scan ? 'Key shipped work at a glance.' : 'Five products.<br class="hidden sm:block" /> Framed by real decisions.';
+      document.getElementById('work-sub').textContent = scan ? 'Click any row to open the full in-page brief.' : 'Click any spread to open its complete in-page brief — challenge, decision, scope, and mockup.';
+
+      document.getElementById('career-kicker').textContent = scan ? 'Career Summary' : 'Career Evolution';
+      document.getElementById('career-title').textContent = scan ? 'Career chapters at a glance.' : 'From pixel craft to product ownership.';
+      document.getElementById('career-sub').classList.toggle('hidden', scan);
+      document.getElementById('career-full-view').classList.toggle('hidden', scan);
+      document.getElementById('career-scan-view').classList.toggle('hidden', !scan);
+
+      document.getElementById('archive-full-view').classList.toggle('hidden', scan);
+      document.getElementById('archive-scan-teaser').classList.toggle('hidden', !scan);
+      document.getElementById('process').classList.toggle('hidden', scan);
+      document.getElementById('nav-archive').classList.toggle('hidden', scan);
+      document.getElementById('nav-process').classList.toggle('hidden', scan);
+      document.getElementById('credentials-full').classList.toggle('hidden', scan);
+      document.getElementById('credentials-scan').classList.toggle('hidden', !scan);
+
+      renderWork();
+      renderCareerScan();
+      initReveals();
+    }
+
+    function toggleMobileMenu(force) {
+      const m = document.getElementById('mobile-menu');
+      const open = force !== undefined ? !force : !m.classList.contains('hidden');
+      m.classList.toggle('hidden', open);
+    }
+
+    function renderWork() {
+      const wrap = document.getElementById('work-container');
+      const items = PROJECTS.filter(p => p.flagship);
+
+      if (state.mode === 'scan') {
+        wrap.innerHTML = `
+          <div class="divide-y fade-in" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+            ${items.map(it => `
+              <button type="button" onclick="openDrawer('${it.id}')" class="ledger-row w-full text-left py-5 px-2 grid sm:grid-cols-12 gap-3 items-center">
+                <div class="sm:col-span-3 flex items-center gap-3">
+                  <span class="serif italic text-xl" style="color: var(--clay);">${it.num}</span>
+                  <div>
+                    <div class="font-semibold text-base">${it.title}</div>
+                    <div class="text-xs" style="color: var(--muted);">${it.company}</div>
+                  </div>
+                </div>
+                <div class="sm:col-span-6 text-sm" style="color: var(--muted);">${it.decision}</div>
+                <div class="sm:col-span-2">
+                  <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap" style="${statusStyle(it.type)}">${it.status}</span>
+                </div>
+                <div class="hidden sm:block sm:col-span-1 text-right text-xs uppercase tracking-wider font-semibold" style="color: var(--blue);">Open →</div>
+              </button>
+            `).join('')}
+          </div>`;
+        return;
+      }
+
+      // Alternating full-width editorial spreads!
+      wrap.innerHTML = `<div class="space-y-20 sm:space-y-28">
+        ${items.map((it, idx) => {
+          const flip = idx % 2 === 1;
+          return `
+            <article onclick="openDrawer('${it.id}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('${it.id}');}"
+              class="spread reveal grid lg:grid-cols-12 gap-8 lg:gap-14 items-center cursor-pointer group focus:outline-none">
+              <!-- Art-directed visual -->
+              <div class="lg:col-span-7 ${flip ? 'lg:order-2' : ''}">
+                <div class="shot-frame aspect-[4/3] rounded-sm relative">
+                  ${it.image
+                    ? `<img src="${it.image}" alt="${it.title} editorial product mockup" loading="lazy" />`
+                    : `<div class="w-full h-full p-6 sm:p-10 flex flex-col justify-between" style="background: var(--hero-bg); color: var(--hero-ink);">
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.14em]" style="color: var(--hero-muted);">
+                          <span>Discovery & Strategy Artifacts</span>
+                          <span>UI Screens Pending</span>
+                        </div>
+                        <div class="space-y-2">
+                          <div class="serif italic text-3xl sm:text-4xl" style="color: var(--hero-accent);">Cozy Loops</div>
+                          <p class="text-xs sm:text-sm max-w-md" style="color: var(--hero-muted);">Two-sided marketplace for verified handmade goods & custom artisan orders in Egypt & MENA.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-4 border-t text-xs" style="border-color: var(--hero-line);">
+                          <div><span class="block text-lg serif">5</span><span style="color: var(--hero-muted);">Competitors & Dual SWOT</span></div>
+                          <div><span class="block text-lg serif">6</span><span style="color: var(--hero-muted);">5W&H Problem Statements</span></div>
+                        </div>
+                      </div>`
+                  }
+                  <span class="absolute top-4 left-4 text-[11px] font-medium uppercase tracking-[0.12em] px-3 py-1 rounded-full" style="${statusStyle(it.type)}">
+                    ${it.status}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Editorial story column (ZERO boxes!) -->
+              <div class="lg:col-span-5 ${flip ? 'lg:order-1' : ''} space-y-5">
+                <div class="flex items-baseline justify-between border-b pb-3 hr-line">
+                  <span class="serif italic text-3xl sm:text-4xl" style="color: var(--clay);">${it.num}</span>
+                  <span class="text-[11px] uppercase tracking-[0.16em]" style="color: var(--muted);">${it.company} · ${it.domain}</span>
+                </div>
+
+                <div class="space-y-2">
+                  <h3 class="serif text-3xl sm:text-4xl leading-tight group-hover:opacity-80 transition">${it.title}</h3>
+                  <p class="text-sm sm:text-base leading-relaxed" style="color: var(--muted);">${it.headline}</p>
+                </div>
+
+                <div class="space-y-3 pt-2 border-t hr-line text-sm">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-[0.14em] font-semibold mb-1" style="color: var(--blue);">Key Product Decision</span>
+                    <p class="leading-relaxed">${it.decision}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 text-xs" style="color: var(--muted);">
+                    <span>${it.metric}</span>
+                    <span class="u-link font-semibold uppercase tracking-[0.12em]" style="color: var(--blue);">Open Case Study →</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>`;
+    }
+
+    function renderCareer() {
+      const tabs = document.getElementById('career-tabs');
+      tabs.innerHTML = CAREER.map(c => {
+        const active = c.id === state.company;
+        return `
+          <button type="button" onclick="selectCompany('${c.id}')"
+            class="text-left py-4 px-2 lg:px-4 border-b lg:border-b lg:border-l-2 transition shrink-0 lg:shrink"
+            style="border-bottom-color: var(--line); border-left-color: ${active ? 'var(--clay)' : 'transparent'}; opacity: ${active ? '1' : '0.62'};">
+            <div class="flex items-center gap-2">
+              <span class="serif text-xl sm:text-2xl whitespace-nowrap">${c.company}</span>
+              ${c.id === 'vconnct' ? `<span class="text-[10px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full whitespace-nowrap" style="background: var(--clay-soft); color: var(--clay);">3× Growth</span>` : ''}
+            </div>
+            <div class="text-xs uppercase tracking-[0.1em] mt-0.5 whitespace-nowrap" style="color: var(--muted);">${c.period}</div>
+          </button>`;
+      }).join('');
+
+      const c = CAREER.find(x => x.id === state.company);
+      const linked = c.linked.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean);
+
+      document.getElementById('career-panel').innerHTML = `
+        <div class="space-y-8 fade-in">
+          <div class="pb-6 border-b hr-line flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-xs uppercase tracking-[0.14em] font-semibold mb-1" style="color: var(--blue);">${c.role}</p>
+              <h3 class="serif text-3xl sm:text-4xl">${c.company}</h3>
+              <p class="text-xs mt-1" style="color: var(--muted);">${c.meta}</p>
+            </div>
+            <span class="text-xs uppercase tracking-[0.12em]" style="color: var(--muted);">${c.period}</span>
+          </div>
+
+          <p class="text-base leading-relaxed max-w-2xl" style="color: var(--muted);">${c.summary}</p>
+
+          ${c.promotions ? `
+            <div class="space-y-4">
+              <div class="text-xs uppercase tracking-[0.14em] font-semibold" style="color: var(--clay);">Internal Promotion Ladder (2022 — 2025)</div>
+              <div class="grid sm:grid-cols-3 gap-6 border-t pt-5 hr-line">
+                ${c.promotions.map((p, i) => `
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] uppercase tracking-[0.12em]" style="color: ${i === 0 ? 'var(--blue)' : 'var(--muted)'};">${p.dates}</div>
+                    <div class="serif text-xl leading-snug">${p.title}</div>
+                    <p class="text-xs leading-relaxed pt-1" style="color: var(--muted);">${p.note}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <ul class="space-y-3 border-t pt-6 hr-line">
+            ${c.points.map(pt => `
+              <li class="flex items-start gap-3 text-sm sm:text-[15px]">
+                <span class="mt-2.5 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--clay);"></span>
+                <span class="leading-relaxed">${pt}</span>
+              </li>
+            `).join('')}
+          </ul>
+
+          ${linked.length ? `
+            <div class="pt-5 border-t hr-line">
+              <div class="text-[11px] uppercase tracking-[0.14em] mb-3" style="color: var(--muted);">Connected Projects (click to open in-page)</div>
+              <div class="flex flex-wrap gap-x-6 gap-y-2">
+                ${linked.map(p => `
+                  <button type="button" onclick="openDrawer('${p.id}')" class="u-link text-sm font-medium" style="color: var(--blue);">${p.title} →</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>`;
+    }
+
+    function selectCompany(id) { state.company = id; renderCareer(); }
+
+    function renderCareerScan() {
+      document.getElementById('career-scan-view').innerHTML = CAREER.map(c => `
+        <div class="py-5 grid sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+          <div class="sm:col-span-3">
+            <div class="serif text-xl">${c.company}</div>
+            <div class="text-xs" style="color: var(--muted);">${c.period}</div>
+          </div>
+          <div class="sm:col-span-3 text-xs uppercase tracking-[0.1em] font-semibold" style="color: var(--blue);">${c.role}</div>
+          <div class="sm:col-span-6 text-sm" style="color: var(--muted);">${c.summary}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderArchive() {
+      const domains = ['All', 'HealthTech', 'EdTech', 'SaaS & Enterprise', 'E-commerce · Marketplace', 'Community', 'Media & Web Design', 'Sports & Lifestyle'];
+      document.getElementById('archive-filters').innerHTML = domains.map(d => `
+        <button type="button" onclick="setDomain('${d}')" class="pb-1 border-b transition"
+          style="color: ${state.domain === d ? 'var(--blue)' : 'var(--muted)'}; border-color: ${state.domain === d ? 'var(--blue)' : 'transparent'}; font-weight: ${state.domain === d ? '600' : '400'};">
+          ${d}
+        </button>
+      `).join('');
+
+      const list = state.domain === 'All' ? PROJECTS : PROJECTS.filter(p => p.domain === state.domain);
+      document.getElementById('archive-rows').innerHTML = list.map(p => `
+        <button type="button" onclick="openDrawer('${p.id}')" class="ledger-row w-full text-left py-4 px-2 grid md:grid-cols-12 gap-2 md:gap-4 items-center">
+          <div class="hidden md:block md:col-span-1 serif italic" style="color: var(--clay);">${p.num}</div>
+          <div class="md:col-span-4 min-w-0">
+            <div class="font-semibold text-[15px]">${p.title}</div>
+            <div class="text-xs truncate" style="color: var(--muted);">${p.subtitle}</div>
+          </div>
+          <div class="md:col-span-2 text-xs" style="color: var(--muted);">${p.company}</div>
+          <div class="md:col-span-2 text-xs" style="color: var(--muted);">${p.domain}</div>
+          <div class="md:col-span-2">
+            <span class="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap" style="${statusStyle(p.type)}">${p.status}</span>
+          </div>
+          <div class="hidden md:block md:col-span-1 text-right text-xs font-semibold" style="color: var(--blue);">→</div>
+        </button>
+      `).join('');
+    }
+
+    function setDomain(d) { state.domain = d; renderArchive(); }
+
+    function renderProcess() {
+      document.getElementById('process-grid').innerHTML = PROCESS.map(p => `
+        <div class="border-t pt-6 flex flex-col gap-3" style="border-color: var(--hero-line);">
+          <span class="serif italic text-4xl" style="color: var(--hero-accent);">${p.num}</span>
+          <h3 class="serif text-2xl">${p.title}</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--hero-muted);">${p.note}</p>
+          <div class="mt-auto pt-3 text-[11px] uppercase tracking-[0.12em]" style="color: var(--clay);">${p.ex}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCerts() {
+      document.getElementById('certs-grid').innerHTML = CERTS.map(c => `
+        <div class="space-y-1">
+          <div class="text-[11px] uppercase tracking-[0.12em]" style="color: var(--muted);">${c.issuer}</div>
+          <div class="font-medium text-sm leading-snug">${c.title}</div>
+          <div class="text-xs font-mono" style="color: var(--blue);">${c.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function openDrawer(id) {
+      const idx = PROJECTS.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const it = PROJECTS[idx];
+      const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+      const next = PROJECTS[(idx + 1) % PROJECTS.length];
+
+      document.getElementById('drawer-kicker').textContent = `${it.num} · ${it.company} · ${it.domain}`;
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="fade-in">
+          ${it.image ? `<div class="shot-frame aspect-[16/10] w-full"><img src="${it.image}" alt="${it.title}" /></div>` : ''}
+          <div class="p-6 sm:p-9 space-y-6">
+            <div class="space-y-2 pb-5 border-b hr-line">
+              <span class="inline-block text-[11px] font-medium uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full" style="${statusStyle(it.type)}">${it.status}</span>
+              <h2 id="drawer-title" class="serif text-3xl sm:text-4xl leading-tight">${it.title}</h2>
+              <p class="text-sm sm:text-base" style="color: var(--muted);">${it.headline}</p>
+              <div class="text-xs pt-1" style="color: var(--muted);"><strong style="color: var(--ink);">Role:</strong> ${it.role}</div>
+            </div>
+
+            <div class="space-y-5 text-sm leading-relaxed">
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1.5" style="color: var(--blue);">01 · The Challenge</h3>
+                <p>${it.problem}</p>
+              </div>
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1.5" style="color: var(--blue);">02 · Approach & Scope</h3>
+                <p>${it.approach}</p>
+              </div>
+              <div class="border-l-2 pl-4 py-1" style="border-color: var(--clay);">
+                <h3 class="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1" style="color: var(--clay);">03 · Key Product Decision</h3>
+                <p>${it.decision}</p>
+              </div>
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.16em] font-semibold mb-1.5" style="color: var(--blue);">04 · Outcome / Status</h3>
+                <p>${it.outcome}</p>
+              </div>
+            </div>
+
+            ${it.liveUrl ? `
+              <div class="pt-2">
+                <a href="${it.liveUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.1em] transition hover:opacity-90" style="background: var(--blue); color: #FFFFFF;">
+                  Visit Live Website ↗
+                </a>
+              </div>
+            ` : ''}
+            <div class="pt-5 border-t hr-line">
+              <h3 class="text-[11px] uppercase tracking-[0.16em] font-semibold mb-2.5" style="color: var(--muted);">Deliverables</h3>
+              <div class="flex flex-wrap gap-2">
+                ${it.deliverables.map(d => `<span class="text-xs px-3 py-1 rounded-full border hr-line">${d}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="openDrawer('${prev.id}')" class="text-xs hover:opacity-75 truncate max-w-[45%]" style="color: var(--muted);">← ${prev.title}</button>
+        <button type="button" onclick="openDrawer('${next.id}')" class="text-xs font-semibold hover:opacity-75 truncate max-w-[45%]" style="color: var(--blue);">${next.title} →</button>
+      `;
+      showDrawer();
+    }
+
+    function openCvDrawer() {
+      document.getElementById('drawer-kicker').textContent = 'Curriculum Vitae · In-Page View';
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="p-6 sm:p-9 space-y-6 fade-in">
+          <div class="pb-5 border-b hr-line space-y-1">
+            <h2 id="drawer-title" class="serif text-3xl sm:text-4xl">Nada Nabil Hassan</h2>
+            <p class="text-sm font-medium" style="color: var(--blue);">Product Manager · SaaS & Digital Products · UX-Driven</p>
+            <p class="text-xs" style="color: var(--muted);">6th of October City, Giza, Egypt · nadaa.nabiill23@gmail.com · +20 1017767738</p>
+          </div>
+          <div class="space-y-4 divide-y" style="border-color: var(--line);">
+            ${CAREER.map(c => `
+              <div class="pt-4 first:pt-0 space-y-1">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <span class="serif text-xl">${c.company}</span>
+                  <span class="text-xs uppercase tracking-[0.1em]" style="color: var(--muted);">${c.period}</span>
+                </div>
+                <div class="text-xs font-semibold uppercase tracking-[0.1em]" style="color: var(--blue);">${c.role}</div>
+                <p class="text-xs leading-relaxed pt-1" style="color: var(--muted);">${c.summary}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-5 border-t hr-line text-xs leading-relaxed" style="color: var(--muted);">
+            <strong style="color: var(--ink);">Education:</strong> B.A. Graphic Design, Higher Institute of Applied Arts<br />
+            <strong style="color: var(--ink);">Certs:</strong> IBM Product Manager · Google Project Mgmt · Google UX Design · ALX AI Essentials · KIMIT UI/UX · Design Tokens 101
+          </div>
+        </div>`;
+      document.getElementById('drawer-footer').innerHTML = `
+        <button type="button" onclick="window.print()" class="text-xs font-semibold" style="color: var(--blue);">Print / Save PDF</button>
+        <button type="button" onclick="closeDrawer()" class="text-xs" style="color: var(--muted);">Close</button>
+      `;
+      showDrawer();
+    }
+
+    function showDrawer() {
+      const root = document.getElementById('drawer-root');
+      const panel = document.getElementById('drawer-panel');
+      panel.scrollTop = 0;
+      root.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        document.getElementById('drawer-backdrop').classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('opacity-0');
+      document.getElementById('drawer-panel').classList.add('translate-x-full');
+      setTimeout(() => document.getElementById('drawer-root').classList.add('hidden'), 280);
+    }
+
+    function copyEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('nadaa.nabiill23@gmail.com').catch(() => {});
+      }
+      document.querySelectorAll('.copy-email-label').forEach(el => {
+        const orig = el.textContent;
+        el.textContent = 'Copied!';
+        setTimeout(() => el.textContent = orig, 1800);
+      });
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(e => e.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(e => io.observe(e));
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+    setPalette('editorial');
+    renderCareer();
+    renderCareerScan();
+    renderArchive();
+    renderProcess();
+    renderCerts();
+    setMode('full');
+  </script>
+</body>
+</html>
